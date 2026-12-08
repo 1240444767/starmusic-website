@@ -10,52 +10,56 @@
       "size": "17.1 MB",
       "notes": [
         {
-          "zh": "新增 - 启动页升级为星盒工具箱同款星形品牌动画，水波揭幕进入音乐首页",
-          "en": "New - Star-shaped brand splash with a ripple reveal into the music home, matching StarBox"
+          "zh": "新增 - 本地歌曲播放：扫描手机音乐，支持本地歌曲列表、播放与歌单管理",
+          "en": "New - Local playback: scan device music and play local tracks with playlist management"
         },
         {
-          "zh": "新增 - 维护/更新弹窗改为全局常驻：启动页弹出的窗进入首页后继续保留",
-          "en": "New - Maintenance and update dialogs are now global and stay visible after the splash reveals the home"
+          "zh": "新增 - MusicFree 插件：支持导入插件，搜索、榜单、推荐歌单与播放全部可用",
+          "en": "New - MusicFree plugins: import plugins for search, charts, recommended playlists and playback"
         },
         {
-          "zh": "优化 - 每次启动后台拉取远程配置，回前台 30 分钟限频刷新，维护中不限频",
-          "en": "Improved - remote config refreshes in the background on every launch and on foreground return (30-minute throttle, no throttle during maintenance)"
+          "zh": "新增 - 汽水歌单导入：粘贴汽水音乐歌单链接即可自动拉取歌曲",
+          "en": "New - Qishui playlist import: paste a Qishui playlist link to import all tracks"
         },
         {
-          "zh": "优化 - 更新判断先读缓存，同一版本一次会话只提示一次，强制更新关闭即退出",
-          "en": "Improved - update checks use the cached config first, prompt once per version per session, and exit on closing a forced update"
+          "zh": "新增 - 卡拉OK 歌词：逐字歌词按演唱进度扫色，支持翻译与音译",
+          "en": "New - Karaoke lyrics: word-by-word coloring with translation and transliteration"
         },
         {
-          "zh": "修复 - 冷启动白屏与首帧卡顿：补齐启动窗口底色/Splash 主题，音乐运行时改到首帧后初始化",
-          "en": "Fixed - white flash and first-frame jank on cold start; splash theme/background added and music runtime initialized after the first frame"
+          "zh": "新增 - 全屏播放页与歌词页重做：新布局、封面取色、歌词动画与沉浸式控制栏",
+          "en": "New - Redesigned full-screen player and lyrics page: new layout, cover-based colors, lyric animations and immersive controls"
         },
         {
-          "zh": "修复 - 网易云逐字歌词残缺：逐字覆盖率低于 95% 时自动改用完整普通歌词，并补齐 YRC 缺失行",
-          "en": "Fixed - incomplete NetEase word-by-word lyrics; fall back to complete LRC when YRC coverage is below 95% and fill missing YRC lines"
+          "zh": "新增 - MIUI 控件样式：设置可切换 Material 3 / MIUI（HyperOS）双引擎",
+          "en": "New - MIUI widget style: switch between Material 3 and MIUI (HyperOS) in Settings"
         },
         {
-          "zh": "修复 - 网易云歌词被同名 live/翻唱版本替换：同平台不再跨版本匹配，在线匹配时长差收紧到 2 秒",
-          "en": "Fixed - NetEase lyrics replaced by same-name live/cover versions; same-platform matching is skipped and duration tolerance is now 2 seconds"
+          "zh": "新增 - 听歌识曲：录制环境声音识别正在播放的歌曲",
+          "en": "New - Song recognition: identify music playing around you from a short recording"
         },
         {
-          "zh": "修复 - MusicFree 插件榜单/歌单详情的分组列表识别：兼容平铺、分组和多层 data 结构",
-          "en": "Fixed - MusicFree chart/playlist detail now recognizes flat, grouped and nested data structures"
+          "zh": "修复 - 冷启动白屏与首帧卡顿：补齐启动窗口底色/Splash 主题，音乐运行时首帧后初始化",
+          "en": "Fixed - cold start white flash and first-frame jank: splash theme/background added and music runtime initialized after the first frame"
         },
         {
-          "zh": "修复 - MusicFree 分组列表在 MIUI 下每行都是圆角：改为分组首尾圆角、中间直角",
-          "en": "Fixed - MusicFree grouped lists now use rounded first/last rows and square middle rows in MIUI"
+          "zh": "修复 - 网易云逐字歌词残缺：覆盖率低于 95% 自动改用完整普通歌词，并补齐缺失行",
+          "en": "Fixed - incomplete NetEase word-by-word lyrics: fall back to complete LRC below 95% coverage and fill missing lines"
         },
         {
-          "zh": "修复 - MIUI 下进入自定义音源页原生闪退：玻璃页签移入顶栏，避开 RenderThread 递归",
-          "en": "Fixed - native crash when opening custom sources in MIUI; the glass tab row now lives in the top bar"
+          "zh": "修复 - 网易云歌词被同名 live/翻唱替换：同平台不再跨版本匹配，时长差收紧到 2 秒",
+          "en": "Fixed - NetEase lyrics replaced by same-name live/cover versions: skip same-platform matching and tighten duration tolerance to 2 seconds"
         },
         {
-          "zh": "修复 - Release 崩溃页打不开：补 materialkolor / QuickJS 等 R8 keep 规则",
-          "en": "Fixed - release crash page failing to open; added R8 keep rules for materialkolor / QuickJS"
+          "zh": "修复 - MusicFree 榜单/歌单详情分组识别与 MIUI 圆角：兼容平铺/分组/多层结构，首尾圆角",
+          "en": "Fixed - MusicFree chart/playlist grouping and MIUI corner radius: support flat/grouped/nested data and rounded first/last rows"
         },
         {
-          "zh": "优化 - 移除内置旧配置兜底，拉取失败保留上次成功配置",
-          "en": "Improved - removed the bundled legacy config fallback; failed refreshes keep the last successful config"
+          "zh": "修复 - MIUI 自定义音源页闪退与 Release 崩溃页打不开：玻璃页签移入顶栏，补 R8 keep",
+          "en": "Fixed - MIUI custom-source crash and release crash page: move the glass tab row to the top bar and add R8 keep rules"
+        },
+        {
+          "zh": "优化 - 每次启动后台拉配置，维护/更新弹窗全局常驻，进入首页不消失",
+          "en": "Improved - background config refresh on every launch, maintenance/update dialogs stay global and remain visible after entering the home screen"
         }
       ]
     },
