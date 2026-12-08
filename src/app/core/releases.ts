@@ -12,6 +12,8 @@ export interface ReleaseEntry {
   date?: string;
   /** Release 里 APK 资产的文件名；留空则下载按钮退回该版本的 Release 页面 */
   asset?: string;
+  /** 可选：主下载地址（例如网盘），填了优先于 GitHub Release 资产 */
+  url?: string;
   /** 可选：展示用的体积文案，例如 `8.4 MB` */
   size?: string;
   /** 该版本的更新条目（中英各一份） */

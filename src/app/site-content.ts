@@ -19,7 +19,7 @@ export const SITE_REPO_URL = `https://github.com/${GITHUB.owner}/${GITHUB.repo}`
 export const APP = {
   name: { zh: '星音乐', en: 'StarMusic' } satisfies Localized,
   /** 兜底版本号：有 releases.json 时以它为准 */
-  version: '2.3.0',
+  version: '2.4.0',
   packageId: 'com.starbox.starmusic',
   siteRepoUrl: SITE_REPO_URL,
   releasesUrl: `${SITE_REPO_URL}/releases`,
@@ -27,8 +27,9 @@ export const APP = {
   issuesUrl: `${SITE_REPO_URL}/issues`,
 } as const;
 
-/** 某个版本的 APK 直链；没写资产名时退回该版本的 Release 页面 */
-export function releaseDownloadUrl(entry: { tag: string; asset?: string }): string {
+/** 某个版本的 APK 直链；url 优先（网盘等），其次 GitHub 资产，最后退回该版本的 Release 页面 */
+export function releaseDownloadUrl(entry: { tag: string; asset?: string; url?: string }): string {
+  if (entry.url) return entry.url;
   return entry.asset
     ? `${APP.releasesUrl}/download/${entry.tag}/${entry.asset}`
     : `${APP.releasesUrl}/tag/${entry.tag}`;
@@ -316,6 +317,24 @@ export interface ChangelogEntry {
  * 正常发版只需要改 `website/public/releases.json`，不用碰这个文件。
  */
 export const CHANGELOG: ChangelogEntry[] = [
+  {
+    version: '2.4.0',
+    badge: { zh: '最新', en: 'Latest' },
+    items: [
+      { zh: '新增 - 启动页升级为星盒工具箱同款星形品牌动画，水波揭幕进入音乐首页', en: 'New - Star-shaped brand splash with a ripple reveal into the music home, matching StarBox' },
+      { zh: '新增 - 维护/更新弹窗改为全局常驻：启动页弹出的窗进入首页后继续保留', en: 'New - Maintenance and update dialogs are now global and stay visible after the splash reveals the home' },
+      { zh: '优化 - 每次启动后台拉取远程配置，回前台 30 分钟限频刷新，维护中不限频', en: 'Improved - remote config refreshes in the background on every launch and on foreground return (30-minute throttle, no throttle during maintenance)' },
+      { zh: '优化 - 更新判断先读缓存，同一版本一次会话只提示一次，强制更新关闭即退出', en: 'Improved - update checks use the cached config first, prompt once per version per session, and exit on closing a forced update' },
+      { zh: '修复 - 冷启动白屏与首帧卡顿：补齐启动窗口底色/Splash 主题，音乐运行时改到首帧后初始化', en: 'Fixed - white flash and first-frame jank on cold start; splash theme/background added and music runtime initialized after the first frame' },
+      { zh: '修复 - 网易云逐字歌词残缺：逐字覆盖率低于 95% 时自动改用完整普通歌词，并补齐 YRC 缺失行', en: 'Fixed - incomplete NetEase word-by-word lyrics; fall back to complete LRC when YRC coverage is below 95% and fill missing YRC lines' },
+      { zh: '修复 - 网易云歌词被同名 live/翻唱版本替换：同平台不再跨版本匹配，在线匹配时长差收紧到 2 秒', en: 'Fixed - NetEase lyrics replaced by same-name live/cover versions; same-platform matching is skipped and duration tolerance is now 2 seconds' },
+      { zh: '修复 - MusicFree 插件榜单/歌单详情的分组列表识别：兼容平铺、分组和多层 data 结构', en: 'Fixed - MusicFree chart/playlist detail now recognizes flat, grouped and nested data structures' },
+      { zh: '修复 - MusicFree 分组列表在 MIUI 下每行都是圆角：改为分组首尾圆角、中间直角', en: 'Fixed - MusicFree grouped lists now use rounded first/last rows and square middle rows in MIUI' },
+      { zh: '修复 - MIUI 下进入自定义音源页原生闪退：玻璃页签移入顶栏，避开 RenderThread 递归', en: 'Fixed - native crash when opening custom sources in MIUI; the glass tab row now lives in the top bar' },
+      { zh: '修复 - Release 崩溃页打不开：补 materialkolor / QuickJS 等 R8 keep 规则', en: 'Fixed - release crash page failing to open; added R8 keep rules for materialkolor / QuickJS' },
+      { zh: '优化 - 移除内置旧配置兜底，拉取失败保留上次成功配置', en: 'Improved - removed the bundled legacy config fallback; failed refreshes keep the last successful config' },
+    ],
+  },
   {
     version: '2.3.0',
     badge: { zh: '最新', en: 'Latest' },

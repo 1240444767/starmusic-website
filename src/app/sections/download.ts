@@ -30,8 +30,8 @@ import { RevealDirective } from '../shared/reveal';
           <p class="st-subtitle">
             {{
               i18n.t({
-                zh: 'APK 直接托管在 GitHub Releases 上，免费下载，不经过任何第三方应用商店。',
-                en: 'The APK is hosted on GitHub Releases — a direct download with no third-party store in between.'
+                zh: 'APK 提供网盘与 GitHub 多条下载线路，免费下载，不经过任何第三方应用商店。',
+                en: 'Download the APK from a netdisk or GitHub mirror — no third-party app store in between.'
               })
             }}
           </p>
@@ -61,7 +61,7 @@ import { RevealDirective } from '../shared/reveal';
               }
             </dl>
 
-            @if (hasAsset()) {
+            @if (hasAsset() && !hasDirectUrl()) {
               <div class="sources">
                 <span class="src-label">{{ i18n.t({ zh: '下载线路', en: 'Source' }) }}</span>
                 <div class="pills">
@@ -395,9 +395,11 @@ export class Download {
   protected readonly app = APP;
   protected readonly steps = INSTALL_STEPS;
 
-  /** 最新版本；releases.json 里写了 asset 就直链到 APK，否则退回该版本的 Release 页面 */
+  /** 最新版本；releases.json 里写了 url/asset 就能直接下载，否则退回该版本的 Release 页面 */
   protected readonly latest = inject(ReleasesService).latest;
-  protected readonly hasAsset = computed(() => !!this.latest().asset);
+  protected readonly hasAsset = computed(() => !!(this.latest().asset || this.latest().url));
+  /** 配了主下载地址（如网盘）时，不再显示 GitHub 镜像线路 */
+  protected readonly hasDirectUrl = computed(() => !!this.latest().url);
 
   /** 多源镜像：线路清单 + 访客当前选择（记在 localStorage 里，下次打开还是这条） */
   protected readonly sources = DOWNLOAD_SOURCES;
@@ -407,9 +409,11 @@ export class Download {
     () => this.sources.find((s) => s.id === this.sourceId()) ?? this.sources[0],
   );
 
-  /** 当前线路下的下载地址；没有资产时退回 Release 页面，镜像前缀不参与 */
+  /** 当前下载地址：主下载 url 优先，其次当前镜像线路 */
   protected readonly downloadHref = computed(() => {
-    const href = releaseDownloadUrl(this.latest());
+    const entry = this.latest();
+    if (entry.url) return entry.url;
+    const href = releaseDownloadUrl(entry);
     return sourceDownloadUrl(this.hasAsset() ? this.source() : this.sources[0], href);
   });
 
