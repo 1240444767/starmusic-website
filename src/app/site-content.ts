@@ -47,6 +47,8 @@ export interface DownloadSource {
   label: Localized;
   /** 空字符串 = GitHub 直连；其它是转发前缀，直接拼在 GitHub 原始链接前面 */
   prefix: string;
+  /** 固定下载地址（如网盘）：填了就直接用它，不再拼接 GitHub 链接 */
+  url?: string;
 }
 
 export const DOWNLOAD_SOURCES: DownloadSource[] = [
@@ -55,20 +57,27 @@ export const DOWNLOAD_SOURCES: DownloadSource[] = [
   { id: 'llkk', label: { zh: 'llkk', en: 'llkk' }, prefix: 'https://gh.llkk.cc/' },
   { id: 'ghfast', label: { zh: 'ghfast', en: 'ghfast' }, prefix: 'https://ghfast.top/' },
   { id: 'ghproxy', label: { zh: 'ghproxy', en: 'ghproxy' }, prefix: 'https://ghproxy.net/' },
+  {
+    id: 'feijipan',
+    label: { zh: '小飞机网盘', en: 'Feijipan' },
+    prefix: '',
+    url: 'https://share.feijipan.com/s/NWgac4Oq',
+  },
 ];
 
 /** 记住访客选的线路 */
 export const SOURCE_STORAGE_KEY = 'st-dl-source';
 
-/** 把某条线路的前缀套到 GitHub 原始链接上 */
+/** 把某条线路的前缀套到 GitHub 原始链接上；固定网盘地址直接返回 */
 export function sourceDownloadUrl(source: DownloadSource, url: string): string {
+  if (source.url) return source.url;
   return source.prefix ? source.prefix + url : url;
 }
 
 /** 镜像线路的说明文案 */
 export const MIRROR_NOTE: Localized = {
-  zh: '镜像为第三方公益加速线路，只转发 GitHub 链接、不保存文件；某条线路不通时换一条或换回直连即可。',
-  en: 'Mirrors are community-run GitHub proxies: they only forward the link and store nothing. If a route fails, pick another or switch back to GitHub.',
+  zh: '镜像为第三方公益加速线路，只转发 GitHub 链接、不保存文件；小飞机网盘为独立备份线路。某条线路不通时换一条即可。',
+  en: 'Mirrors are community-run GitHub proxies that only forward the link and store nothing; Feijipan is a separate backup download. Switch to another source if a route fails.',
 };
 
 export interface NavItem {
