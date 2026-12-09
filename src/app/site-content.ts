@@ -19,7 +19,7 @@ export const SITE_REPO_URL = `https://github.com/${GITHUB.owner}/${GITHUB.repo}`
 export const APP = {
   name: { zh: '星音乐', en: 'StarMusic' } satisfies Localized,
   /** 兜底版本号：有 releases.json 时以它为准 */
-  version: '2.4.0',
+  version: '2.4.1',
   packageId: 'com.starbox.starmusic',
   siteRepoUrl: SITE_REPO_URL,
   releasesUrl: `${SITE_REPO_URL}/releases`,
@@ -61,7 +61,7 @@ export const DOWNLOAD_SOURCES: DownloadSource[] = [
     id: 'feijipan',
     label: { zh: '小飞机网盘', en: 'Feijipan' },
     prefix: '',
-    url: 'https://share.feijipan.com/s/NWgac4Oq',
+    url: 'https://share.feijipan.com/s/UbgbQYkB',
   },
 ];
 
@@ -326,6 +326,30 @@ export interface ChangelogEntry {
  * 正常发版只需要改 `website/public/releases.json`，不用碰这个文件。
  */
 export const CHANGELOG: ChangelogEntry[] = [
+  {
+    version: '2.4.1',
+    badge: { zh: '最新', en: 'Latest' },
+    items: [
+      { zh: '新增 - 桌面歌词快捷开关：全屏播放器「更多」和歌词页设置菜单都能直接开关，无悬浮窗权限时引导授权', en: 'New - Desktop lyrics toggle in the player More menu and the lyrics page settings menu, with overlay permission guidance' },
+      { zh: '修复 - 「我的」页数据为空时顶部工具栏消失：喜欢 / 网络歌单 / 我的歌单 / 最近播放的空态也保留随机播放、导入、排序、搜索等工具栏', en: 'Fixed - missing toolbars on empty My-page tabs: shuffle, import, sort and search now stay visible on all empty states' },
+      { zh: '修复 - 横屏 / 平板「我的」页内容钻到标题栏下面：改用与星盒影视一致的页面结构', en: 'Fixed - My-page content sliding under the top bar in landscape/tablet mode: now uses the same page structure as StarBox Video' },
+      { zh: '优化 - 平板 / 横屏迷你播放条限制最大宽度并居中，不再整条占满', en: 'Improved - mini player is capped to a centered max width on tablets/landscape instead of stretching edge to edge' },
+      { zh: '优化 - 歌词景深模糊默认关闭（需要时可在「歌词样式」里手动开启）', en: 'Improved - lyrics depth blur is now off by default and can be enabled in Lyrics Style' },
+      { zh: '新增 - 本地歌曲播放：扫描手机音乐，支持本地歌曲列表、播放与歌单管理', en: 'New - Local playback: scan device music and play local tracks with playlist management' },
+      { zh: '新增 - MusicFree 插件：支持导入插件，搜索、榜单、推荐歌单与播放全部可用', en: 'New - MusicFree plugins: import plugins for search, charts, recommended playlists and playback' },
+      { zh: '新增 - 汽水歌单导入：粘贴汽水音乐歌单链接即可自动拉取歌曲', en: 'New - Qishui playlist import: paste a Qishui playlist link to import all tracks' },
+      { zh: '新增 - 卡拉OK 歌词：逐字歌词按演唱进度扫色，支持翻译与音译', en: 'New - Karaoke lyrics: word-by-word coloring with translation and transliteration' },
+      { zh: '新增 - 全屏播放页与歌词页重做：新布局、封面取色、歌词动画与沉浸式控制栏', en: 'New - Redesigned full-screen player and lyrics page: new layout, cover-based colors, lyric animations and immersive controls' },
+      { zh: '新增 - MIUI 控件样式：设置可切换 Material 3 / MIUI（HyperOS）双引擎', en: 'New - MIUI widget style: switch between Material 3 and MIUI (HyperOS) in Settings' },
+      { zh: '新增 - 听歌识曲：录制环境声音识别正在播放的歌曲', en: 'New - Song recognition: identify music playing around you from a short recording' },
+      { zh: '修复 - 冷启动白屏与首帧卡顿：补齐启动窗口底色/Splash 主题，音乐运行时首帧后初始化', en: 'Fixed - cold start white flash and first-frame jank: splash theme/background added and music runtime initialized after the first frame' },
+      { zh: '修复 - 网易云逐字歌词残缺：覆盖率低于 95% 自动改用完整普通歌词，并补齐缺失行', en: 'Fixed - incomplete NetEase word-by-word lyrics: fall back to complete LRC below 95% coverage and fill missing lines' },
+      { zh: '修复 - 网易云歌词被同名 live/翻唱替换：同平台不再跨版本匹配，时长差收紧到 2 秒', en: 'Fixed - NetEase lyrics replaced by same-name live/cover versions: skip same-platform matching and tighten duration tolerance to 2 seconds' },
+      { zh: '修复 - MusicFree 榜单/歌单详情分组识别与 MIUI 圆角：兼容平铺/分组/多层结构，首尾圆角', en: 'Fixed - MusicFree chart/playlist grouping and MIUI corner radius: support flat/grouped/nested data and rounded first/last rows' },
+      { zh: '修复 - MIUI 自定义音源页闪退与 Release 崩溃页打不开：玻璃页签移入顶栏，补 R8 keep', en: 'Fixed - MIUI custom-source crash and release crash page: move the glass tab row to the top bar and add R8 keep rules' },
+      { zh: '优化 - 每次启动后台拉配置，维护/更新弹窗全局常驻，进入首页不消失', en: 'Improved - background config refresh on every launch, maintenance/update dialogs stay global and remain visible after entering the home screen' },
+    ],
+  },
   {
     version: '2.4.0',
     badge: { zh: '最新', en: 'Latest' },

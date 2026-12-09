@@ -2,12 +2,32 @@
   "_readme": "官网的版本列表。每发一个新版本，把这一条复制一份放到数组最前面，改 version / tag / date / asset / size / notes 即可，页面不用重新写代码。asset 填你在 Release 里上传的 APK 文件名；留空则下载按钮退回该版本的 Release 页面。url 可选：填了就直接作为主下载地址（例如网盘），优先级高于 GitHub Release，且不再显示镜像线路。tag 要与 Release 的 tag 完全一致。",
   "releases": [
     {
-      "version": "2.4.0",
-      "tag": "v2.4.0",
+      "version": "2.4.1",
+      "tag": "v2.4.1",
       "date": "2026-12-09",
-      "asset": "starmusic2.4.0.apk",
+      "asset": "starmusic2.4.1.apk",
       "size": "17.1 MB",
       "notes": [
+        {
+          "zh": "新增 - 桌面歌词快捷开关：全屏播放器「更多」和歌词页设置菜单都能直接开关，无悬浮窗权限时引导授权",
+          "en": "New - Desktop lyrics toggle in the player More menu and the lyrics page settings menu, with overlay permission guidance"
+        },
+        {
+          "zh": "修复 - 「我的」页数据为空时顶部工具栏消失：喜欢 / 网络歌单 / 我的歌单 / 最近播放的空态也保留随机播放、导入、排序、搜索等工具栏",
+          "en": "Fixed - missing toolbars on empty My-page tabs: shuffle, import, sort and search now stay visible on all empty states"
+        },
+        {
+          "zh": "修复 - 横屏 / 平板「我的」页内容钻到标题栏下面：改用与星盒影视一致的页面结构",
+          "en": "Fixed - My-page content sliding under the top bar in landscape/tablet mode: now uses the same page structure as StarBox Video"
+        },
+        {
+          "zh": "优化 - 平板 / 横屏迷你播放条限制最大宽度并居中，不再整条占满",
+          "en": "Improved - mini player is capped to a centered max width on tablets/landscape instead of stretching edge to edge"
+        },
+        {
+          "zh": "优化 - 歌词景深模糊默认关闭（需要时可在「歌词样式」里手动开启）",
+          "en": "Improved - lyrics depth blur is now off by default and can be enabled in Lyrics Style"
+        },
         {
           "zh": "新增 - 本地歌曲播放：扫描手机音乐，支持本地歌曲列表、播放与歌单管理",
           "en": "New - Local playback: scan device music and play local tracks with playlist management"
