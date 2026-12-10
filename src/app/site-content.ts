@@ -19,7 +19,7 @@ export const SITE_REPO_URL = `https://github.com/${GITHUB.owner}/${GITHUB.repo}`
 export const APP = {
   name: { zh: '星音乐', en: 'StarMusic' } satisfies Localized,
   /** 兜底版本号：有 releases.json 时以它为准 */
-  version: '2.4.1',
+  version: '2.4.2',
   packageId: 'com.starbox.starmusic',
   siteRepoUrl: SITE_REPO_URL,
   releasesUrl: `${SITE_REPO_URL}/releases`,
@@ -61,7 +61,7 @@ export const DOWNLOAD_SOURCES: DownloadSource[] = [
     id: 'feijipan',
     label: { zh: '小飞机网盘', en: 'Feijipan' },
     prefix: '',
-    url: 'https://share.feijipan.com/s/UbgbQYkB',
+    url: 'https://share.feijipan.com/s/SAg7xOdm',
   },
 ];
 
@@ -326,6 +326,20 @@ export interface ChangelogEntry {
  * 正常发版只需要改 `website/public/releases.json`，不用碰这个文件。
  */
 export const CHANGELOG: ChangelogEntry[] = [
+  {
+    version: '2.4.2',
+    badge: { zh: '最新', en: 'Latest' },
+    items: [
+      { zh: '新增 - 音质档位全面对齐解析网关：新增「高品质 320K（exhigh）」，并支持全景声 / 全景声 Plus / 母带 / 清澈人声 / 沉浸声 / 空间音效 / 环绕声等平台特色音效，取不到时自动降级', en: 'New - Audio quality now mirrors the resolver gateway: added High 320K (exhigh) plus platform effect levels (Atmos, Atmos Plus, Master, Clear Voice, Immersive, Spatial, Surround) with automatic fallback' },
+      { zh: '新增 - 下载音质改为底部弹窗：只列当前平台真正支持的档位，点选即开始下载；批量下载自动只给各平台共同支持的档位', en: 'New - Download quality is now a bottom sheet listing only what the platform really offers; tap to download, and batch downloads only offer the levels every selected platform shares' },
+      { zh: '新增 - 平板横屏播放页改为双栏：左侧播放区、右侧整栏歌词，对齐星盒 PC 版「当前音乐」', en: 'New - Tablet landscape player is now two columns: playback panel on the left, full-height lyrics on the right, matching StarBox PC "Now Playing"' },
+      { zh: '优化 - 设置页「优先播放音质」按 全部平台 / 各平台 / 自定义源 分类查看，当前生效的脚本与插件音质一目了然', en: 'Improved - Playback quality settings are grouped by all platforms / single platform / custom sources, with the active script and plugin quality shown at a glance' },
+      { zh: '优化 - 设置页「随心播放设置」拆成 平台权重 / 来源与我的 / 队列与屏蔽 三组卡片', en: 'Improved - Shuffle-play settings split into platform weights, sources, and queue and blocklist cards' },
+      { zh: '优化 - 酷我播放改回自有接口优先解析，失败再回退网关，换源更快、可用档位更多', en: 'Improved - Kuwo tracks resolve through its own API first and fall back to the gateway, for faster switching and more available levels' },
+      { zh: '修复 - 子页面的底部弹窗被迷你播放条遮挡（MIUI 样式下弹层宿主提到最外层）', en: 'Fixed - bottom sheets opened from child pages being covered by the mini player under the MIUI style' },
+      { zh: '修复 - 导入旧版本备份时报错或丢列：按当前表结构补齐缺失列与空值', en: 'Fixed - importing backups from older versions failing or losing columns: missing columns and empty values are now filled from the current schema' },
+    ],
+  },
   {
     version: '2.4.1',
     badge: { zh: '最新', en: 'Latest' },

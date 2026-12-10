@@ -2,6 +2,47 @@
   "_readme": "官网的版本列表。每发一个新版本，把这一条复制一份放到数组最前面，改 version / tag / date / asset / size / notes 即可，页面不用重新写代码。asset 填你在 Release 里上传的 APK 文件名；留空则下载按钮退回该版本的 Release 页面。url 可选：填了就直接作为主下载地址（例如网盘），优先级高于 GitHub Release，且不再显示镜像线路。tag 要与 Release 的 tag 完全一致。",
   "releases": [
     {
+      "version": "2.4.2",
+      "tag": "v2.4.2",
+      "date": "2026-12-10",
+      "asset": "starmusic2.4.2.apk",
+      "size": "17.2 MB",
+      "notes": [
+        {
+          "zh": "新增 - 音质档位全面对齐解析网关：新增「高品质 320K（exhigh）」，并支持全景声 / 全景声 Plus / 母带 / 清澈人声 / 沉浸声 / 空间音效 / 环绕声等平台特色音效，取不到时自动降级",
+          "en": "New - Audio quality now mirrors the resolver gateway: added High 320K (exhigh) plus platform effect levels (Atmos, Atmos Plus, Master, Clear Voice, Immersive, Spatial, Surround) with automatic fallback"
+        },
+        {
+          "zh": "新增 - 下载音质改为底部弹窗：只列当前平台真正支持的档位，点选即开始下载；批量下载自动只给各平台共同支持的档位",
+          "en": "New - Download quality is now a bottom sheet listing only what the platform really offers; tap to download, and batch downloads only offer the levels every selected platform shares"
+        },
+        {
+          "zh": "新增 - 平板横屏播放页改为双栏：左侧播放区、右侧整栏歌词，对齐星盒 PC 版「当前音乐」",
+          "en": "New - Tablet landscape player is now two columns: playback panel on the left, full-height lyrics on the right, matching StarBox PC \"Now Playing\""
+        },
+        {
+          "zh": "优化 - 设置页「优先播放音质」按 全部平台 / 各平台 / 自定义源 分类查看，当前生效的脚本与插件音质一目了然",
+          "en": "Improved - Playback quality settings are grouped by all platforms / single platform / custom sources, with the active script and plugin quality shown at a glance"
+        },
+        {
+          "zh": "优化 - 设置页「随心播放设置」拆成 平台权重 / 来源与我的 / 队列与屏蔽 三组卡片",
+          "en": "Improved - Shuffle-play settings split into platform weights, sources, and queue and blocklist cards"
+        },
+        {
+          "zh": "优化 - 酷我播放改回自有接口优先解析，失败再回退网关，换源更快、可用档位更多",
+          "en": "Improved - Kuwo tracks resolve through its own API first and fall back to the gateway, for faster switching and more available levels"
+        },
+        {
+          "zh": "修复 - 子页面的底部弹窗被迷你播放条遮挡（MIUI 样式下弹层宿主提到最外层）",
+          "en": "Fixed - bottom sheets opened from child pages being covered by the mini player under the MIUI style"
+        },
+        {
+          "zh": "修复 - 导入旧版本备份时报错或丢列：按当前表结构补齐缺失列与空值",
+          "en": "Fixed - importing backups from older versions failing or losing columns: missing columns and empty values are now filled from the current schema"
+        }
+      ]
+    },
+    {
       "version": "2.4.1",
       "tag": "v2.4.1",
       "date": "2026-12-09",
