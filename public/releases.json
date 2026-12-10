@@ -2,6 +2,31 @@
   "_readme": "官网的版本列表。每发一个新版本，把这一条复制一份放到数组最前面，改 version / tag / date / asset / size / notes 即可，页面不用重新写代码。asset 填你在 Release 里上传的 APK 文件名；留空则下载按钮退回该版本的 Release 页面。url 可选：填了就直接作为主下载地址（例如网盘），优先级高于 GitHub Release，且不再显示镜像线路。tag 要与 Release 的 tag 完全一致。",
   "releases": [
     {
+      "version": "2.4.3",
+      "tag": "v2.4.3",
+      "date": "2026-12-10",
+      "asset": "starmusic2.4.3.apk",
+      "size": "17.2 MB",
+      "notes": [
+        {
+          "zh": "修复 - 首次启动引导「下一步」没反应：协议步骤不再把按钮静默置灰，未勾选时给出明确提示并自动定位到勾选行",
+          "en": "Fixed - the first-run Next button doing nothing: the agreement step no longer silently disables it, and now shows a clear hint and scrolls to the checkbox"
+        },
+        {
+          "zh": "修复 - MIUI 样式下禁用按钮与可用按钮外观相同，容易被误认为「按钮坏了」",
+          "en": "Fixed - disabled buttons looking identical to enabled ones under the MIUI style"
+        },
+        {
+          "zh": "修复 - 引导页与翻页状态偶发错位（画面停在欢迎页，按钮却按协议页逻辑处理）",
+          "en": "Fixed - occasional desync between the onboarding page and its step state"
+        },
+        {
+          "zh": "优化 - 引导层移出启动动画的触摸拦截层，避免个别机型整页点不动",
+          "en": "Improved - onboarding moved out of the splash touch-blocking layer to avoid unresponsive pages on some devices"
+        }
+      ]
+    },
+    {
       "version": "2.4.2",
       "tag": "v2.4.2",
       "date": "2026-12-10",

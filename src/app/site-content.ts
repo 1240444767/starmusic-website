@@ -19,7 +19,7 @@ export const SITE_REPO_URL = `https://github.com/${GITHUB.owner}/${GITHUB.repo}`
 export const APP = {
   name: { zh: '星音乐', en: 'StarMusic' } satisfies Localized,
   /** 兜底版本号：有 releases.json 时以它为准 */
-  version: '2.4.2',
+  version: '2.4.3',
   packageId: 'com.starbox.starmusic',
   siteRepoUrl: SITE_REPO_URL,
   releasesUrl: `${SITE_REPO_URL}/releases`,
@@ -61,7 +61,7 @@ export const DOWNLOAD_SOURCES: DownloadSource[] = [
     id: 'feijipan',
     label: { zh: '小飞机网盘', en: 'Feijipan' },
     prefix: '',
-    url: 'https://share.feijipan.com/s/SAg7xOdm',
+    url: 'https://share.feijipan.com/s/qOg7S2Vx',
   },
 ];
 
@@ -326,6 +326,16 @@ export interface ChangelogEntry {
  * 正常发版只需要改 `website/public/releases.json`，不用碰这个文件。
  */
 export const CHANGELOG: ChangelogEntry[] = [
+  {
+    version: '2.4.3',
+    badge: { zh: '最新', en: 'Latest' },
+    items: [
+      { zh: '修复 - 首次启动引导「下一步」没反应：协议步骤不再把按钮静默置灰，未勾选时给出明确提示并自动定位到勾选行', en: 'Fixed - the first-run Next button doing nothing: the agreement step no longer silently disables it, and now shows a clear hint and scrolls to the checkbox' },
+      { zh: '修复 - MIUI 样式下禁用按钮与可用按钮外观相同，容易被误认为「按钮坏了」', en: 'Fixed - disabled buttons looking identical to enabled ones under the MIUI style' },
+      { zh: '修复 - 引导页与翻页状态偶发错位（画面停在欢迎页，按钮却按协议页逻辑处理）', en: 'Fixed - occasional desync between the onboarding page and its step state' },
+      { zh: '优化 - 引导层移出启动动画的触摸拦截层，避免个别机型整页点不动', en: 'Improved - onboarding moved out of the splash touch-blocking layer to avoid unresponsive pages on some devices' },
+    ],
+  },
   {
     version: '2.4.2',
     badge: { zh: '最新', en: 'Latest' },
